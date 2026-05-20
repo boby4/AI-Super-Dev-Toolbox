@@ -5,103 +5,102 @@ import { RouterLink, RouterView } from 'vue-router'
 import IconButton from '@/components/common/IconButton.vue'
 import { useAppShellStore } from '@/app/store/app-shell.store'
 
-const appShellStore = useAppShellStore()
-const { modules, sidebarCollapsed } = storeToRefs(appShellStore)
+const shell = useAppShellStore()
+const { modules, sidebarCollapsed } = storeToRefs(shell)
 </script>
 
 <template>
-  <div class="app-shell" :class="{ 'app-shell--collapsed': sidebarCollapsed }">
-    <aside class="app-shell__sidebar">
-      <RouterLink class="app-shell__brand" to="/dashboard" aria-label="AI SaaS dashboard">
-        <span class="app-shell__brand-mark">AI</span>
-        <span class="app-shell__brand-text">SaaS Toolbox</span>
+  <div class="app-shell" :class="{ 'is-collapsed': sidebarCollapsed }">
+    <aside class="sidebar">
+      <RouterLink class="brand" to="/dashboard" aria-label="AI SaaS dashboard">
+        <span class="brand-mark">AI</span>
+        <span v-if="!sidebarCollapsed" class="brand-text">SaaS Toolbox</span>
       </RouterLink>
 
-      <nav class="app-shell__nav" aria-label="Primary navigation">
+      <nav class="nav-list" aria-label="Primary navigation">
         <RouterLink
           v-for="module in modules"
           :key="module.id"
-          class="app-shell__nav-item"
+          class="nav-item"
           :to="module.path"
-          active-class="app-shell__nav-item--active"
-          @click="appShellStore.setActiveModule(module.id)"
+          @click="shell.setActiveModule(module.id)"
         >
-          <span class="app-shell__nav-label">{{ module.label }}</span>
-          <span class="app-shell__nav-description">{{ module.description }}</span>
+          <span>{{ module.label }}</span>
+          <small v-if="!sidebarCollapsed">{{ module.description }}</small>
         </RouterLink>
       </nav>
     </aside>
 
-    <div class="app-shell__main">
-      <header class="app-shell__topbar">
-        <IconButton label="Toggle sidebar" @click="appShellStore.toggleSidebar">
+    <main class="workspace">
+      <header class="topbar">
+        <IconButton label="Toggle sidebar" @click="shell.toggleSidebar">
           <PanelLeft :size="18" stroke-width="2" />
         </IconButton>
-        <div class="app-shell__topbar-title">
-          <span>Workspace</span>
+        <div class="topbar-title">
+          <strong>Workspace</strong>
           <small>AI SaaS deployment console</small>
         </div>
       </header>
 
-      <main class="app-shell__workspace">
-        <RouterView />
-      </main>
-    </div>
+      <RouterView />
+    </main>
   </div>
 </template>
 
 <style scoped>
 .app-shell {
   display: grid;
-  grid-template-columns: 17rem minmax(0, 1fr);
+  grid-template-columns: 280px minmax(0, 1fr);
   min-height: 100vh;
-  color: var(--color-text-primary);
-  transition: grid-template-columns var(--motion-slow);
+  background:
+    radial-gradient(circle at 20% 10%, rgb(124 58 237 / 16%), transparent 30%),
+    var(--color-bg-page);
+  color: var(--color-text);
+  transition: grid-template-columns var(--motion-base);
 }
 
-.app-shell--collapsed {
-  grid-template-columns: 5rem minmax(0, 1fr);
+.app-shell.is-collapsed {
+  grid-template-columns: 92px minmax(0, 1fr);
 }
 
-.app-shell__sidebar {
+.sidebar {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: var(--space-6);
-  padding: var(--space-5);
-  border-right: 1px solid var(--color-border-subtle);
-  background: var(--color-bg-shell);
-  backdrop-filter: blur(18px);
+  gap: 28px;
+  padding: var(--space-shell);
+  border-right: 1px solid var(--color-border);
+  background: rgb(17 24 39 / 78%);
+  backdrop-filter: blur(20px);
 }
 
-.app-shell__brand {
+.brand {
   display: flex;
-  min-height: 2.75rem;
+  min-height: 44px;
   align-items: center;
-  gap: var(--space-3);
+  gap: 12px;
 }
 
-.app-shell__brand-mark {
-  display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
+.brand-mark {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
   flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--color-primary-500), #22c55e);
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--color-primary);
   color: white;
-  font-size: 0.875rem;
   font-weight: 800;
 }
 
-.app-shell__brand-text,
-.app-shell__nav-description,
-.app-shell__topbar-title small {
-  color: var(--color-text-secondary);
+.brand-text,
+.nav-item small,
+.topbar-title small {
+  color: var(--color-text-muted);
 }
 
-.app-shell__brand-text {
+.brand-text {
   overflow: hidden;
   font-size: 0.95rem;
   font-weight: 700;
@@ -109,33 +108,33 @@ const { modules, sidebarCollapsed } = storeToRefs(appShellStore)
   transition: opacity var(--motion-base);
 }
 
-.app-shell__nav {
+.nav-list {
   display: grid;
-  gap: var(--space-2);
+  gap: 10px;
 }
 
-.app-shell__nav-item {
+.nav-item {
   display: grid;
   min-height: 4.25rem;
-  gap: var(--space-1);
-  padding: var(--space-3);
+  gap: 4px;
+  padding: 12px;
   border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  color: var(--color-text-secondary);
+  border-radius: var(--radius-control);
+  color: var(--color-text-muted);
   transition:
-    background var(--motion-base),
-    border-color var(--motion-base),
-    color var(--motion-base);
+    background var(--motion-fast),
+    border-color var(--motion-fast),
+    color var(--motion-fast);
 }
 
-.app-shell__nav-item:hover,
-.app-shell__nav-item--active {
-  border-color: var(--color-border-strong);
-  background: var(--color-bg-hover);
-  color: var(--color-text-primary);
+.nav-item.router-link-active,
+.nav-item:hover {
+  border-color: rgb(139 92 246 / 36%);
+  background: rgb(124 58 237 / 16%);
+  color: var(--color-text);
 }
 
-.app-shell__nav-label {
+.nav-item span {
   overflow: hidden;
   font-size: 0.95rem;
   font-weight: 700;
@@ -143,95 +142,43 @@ const { modules, sidebarCollapsed } = storeToRefs(appShellStore)
   white-space: nowrap;
 }
 
-.app-shell__nav-description {
+.nav-item small {
   overflow: hidden;
   font-size: 0.78rem;
   line-height: 1.35;
 }
 
-.app-shell__main {
-  display: grid;
+.workspace {
   min-width: 0;
-  grid-template-rows: auto 1fr;
+  padding: var(--space-shell);
 }
 
-.app-shell__topbar {
+.topbar {
   display: flex;
-  min-height: 4.5rem;
+  min-height: 58px;
   align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-6);
-  border-bottom: 1px solid var(--color-border-subtle);
-  background: rgba(8, 17, 31, 0.62);
-  backdrop-filter: blur(16px);
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
-.app-shell__topbar-title {
+.topbar-title {
   display: grid;
-  gap: var(--space-1);
+  gap: 4px;
   font-weight: 700;
 }
 
-.app-shell__topbar-title small {
+.topbar-title small {
   font-size: 0.8rem;
   font-weight: 500;
 }
 
-.app-shell__workspace {
-  min-width: 0;
-  padding: var(--space-6);
+.app-shell.is-collapsed .sidebar {
+  padding-inline: 16px;
 }
 
-.app-shell--collapsed .app-shell__brand-text,
-.app-shell--collapsed .app-shell__nav-description {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.app-shell--collapsed .app-shell__sidebar {
-  padding-inline: var(--space-4);
-}
-
-.app-shell--collapsed .app-shell__nav-item {
+.app-shell.is-collapsed .nav-item {
   min-height: 3rem;
   place-items: center;
-  padding-inline: var(--space-2);
-}
-
-@media (max-width: 760px) {
-  .app-shell,
-  .app-shell--collapsed {
-    grid-template-columns: 1fr;
-  }
-
-  .app-shell__sidebar {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    flex-direction: row;
-    align-items: center;
-    padding: var(--space-3) var(--space-4);
-    border-right: 0;
-    border-bottom: 1px solid var(--color-border-subtle);
-  }
-
-  .app-shell__nav {
-    grid-auto-flow: column;
-    overflow-x: auto;
-  }
-
-  .app-shell__nav-item {
-    min-width: 8rem;
-    min-height: 3.25rem;
-  }
-
-  .app-shell__topbar {
-    min-height: 4rem;
-    padding-inline: var(--space-4);
-  }
-
-  .app-shell__workspace {
-    padding: var(--space-4);
-  }
+  padding-inline: 8px;
 }
 </style>

@@ -6,20 +6,18 @@
 
 <style scoped>
 .app-card {
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-card);
   box-shadow: var(--shadow-card);
   backdrop-filter: blur(18px);
   transition:
     transform var(--motion-base),
-    border-color var(--motion-base),
-    background var(--motion-base);
+    border-color var(--motion-base);
 }
 
 .app-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-border-strong);
-  background: var(--color-bg-panel-strong);
+  border-color: rgb(139 92 246 / 38%);
+  transform: translateY(-1px);
 }
 </style>

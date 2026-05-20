@@ -13,10 +13,10 @@ defineProps<{
 <style scoped>
 .error-state {
   border: 1px solid rgba(248, 113, 113, 0.34);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: rgba(127, 29, 29, 0.28);
   color: #fecaca;
-  padding: var(--space-4);
+  padding: 12px 14px;
   line-height: 1.5;
 }
 </style>

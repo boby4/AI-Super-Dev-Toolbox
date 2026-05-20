@@ -12,30 +12,29 @@ defineProps<{
 
 <style scoped>
 .icon-button {
-  display: inline-grid;
-  width: 2.5rem;
-  height: 2.5rem;
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
   flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
-  background: var(--color-bg-panel);
-  color: var(--color-text-primary);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: rgb(255 255 255 / 5%);
+  color: var(--color-text);
   cursor: pointer;
   transition:
-    transform var(--motion-fast),
-    border-color var(--motion-base),
-    background var(--motion-base);
+    background var(--motion-fast),
+    transform var(--motion-fast);
 }
 
 .icon-button:hover {
+  background: rgb(124 58 237 / 22%);
   transform: translateY(-1px);
-  border-color: var(--color-border-strong);
-  background: var(--color-bg-hover);
 }
 
 .icon-button:focus-visible {
-  outline: 2px solid var(--color-primary-400);
+  outline: 2px solid var(--color-primary-soft);
   outline-offset: 2px;
 }
 </style>

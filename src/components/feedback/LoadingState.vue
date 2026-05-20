@@ -20,15 +20,15 @@ withDefaults(
 .loading-state {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
-  color: var(--color-text-secondary);
+  gap: 10px;
+  color: var(--color-text-muted);
 }
 
 .loading-state__spinner {
   width: 1rem;
   height: 1rem;
-  border: 2px solid var(--color-border-strong);
-  border-top-color: var(--color-primary-400);
+  border: 2px solid rgb(255 255 255 / 18%);
+  border-top-color: var(--color-primary-soft);
   border-radius: 999px;
   animation: loading-state-spin 700ms linear infinite;
 }

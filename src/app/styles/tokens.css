@@ -1,19 +1,26 @@
 :root {
+  color-scheme: dark;
+  --color-primary: #7c3aed;
+  --color-primary-soft: #8b5cf6;
   --color-primary-50: #eef6ff;
   --color-primary-100: #d8ebff;
   --color-primary-400: #59a7ff;
   --color-primary-500: #2f8cff;
   --color-primary-600: #176fe5;
-  --color-bg-page: #08111f;
+  --color-bg-page: #0b1020;
   --color-bg-shell: rgba(11, 19, 32, 0.88);
-  --color-bg-panel: rgba(18, 29, 47, 0.72);
+  --color-bg-panel: #111827;
+  --color-bg-card: rgb(24 24 27 / 72%);
   --color-bg-panel-strong: rgba(25, 39, 62, 0.92);
   --color-bg-hover: rgba(255, 255, 255, 0.08);
+  --color-border: rgb(255 255 255 / 10%);
+  --color-text: #ffffff;
   --color-text-primary: #f5f8ff;
   --color-text-secondary: #b6c3d8;
-  --color-text-muted: #7f8da3;
+  --color-text-muted: #a1a1aa;
   --color-border-subtle: rgba(255, 255, 255, 0.1);
   --color-border-strong: rgba(255, 255, 255, 0.18);
+  --space-shell: 20px;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -22,13 +29,15 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-10: 2.5rem;
+  --radius-card: 18px;
+  --radius-control: 14px;
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
   --shadow-panel: 0 18px 50px rgba(0, 0, 0, 0.28);
-  --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.22);
-  --motion-fast: 120ms ease;
-  --motion-base: 180ms ease;
+  --shadow-card: 0 18px 50px rgb(0 0 0 / 32%);
+  --motion-fast: 200ms ease;
+  --motion-base: 260ms ease;
   --motion-slow: 260ms ease;
 }
