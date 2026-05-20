@@ -1,5 +1,15 @@
-import { getPromptTemplate } from './templates'
-import type { RenderedPrompt } from './types'
+import { promptTemplates } from './templates'
+import type { PromptTemplate, RenderedPrompt } from './types'
+
+export function getPromptTemplate(templateId: string): PromptTemplate {
+  const template = promptTemplates.find(({ id }) => id === templateId)
+
+  if (!template) {
+    throw new Error(`Prompt template not found: ${templateId}`)
+  }
+
+  return template
+}
 
 export function renderPrompt(
   templateId: string,

@@ -15,13 +15,3 @@ export const promptTemplates: PromptTemplate[] = [
     ].join('\n'),
   },
 ]
-
-export function getPromptTemplate(templateId: string): PromptTemplate {
-  const template = promptTemplates.find(({ id }) => id === templateId)
-
-  if (!template) {
-    throw new Error(`Prompt template not found: ${templateId}`)
-  }
-
-  return template
-}
