@@ -27,7 +27,7 @@ withDefaults(
 .loading-state__spinner {
   width: 1rem;
   height: 1rem;
-  border: 2px solid rgb(255 255 255 / 18%);
+  border: 2px solid var(--color-spinner-track);
   border-top-color: var(--color-primary-soft);
   border-radius: 999px;
   animation: loading-state-spin 700ms linear infinite;

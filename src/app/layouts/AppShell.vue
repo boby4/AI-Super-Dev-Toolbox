@@ -52,9 +52,7 @@ const { modules, sidebarCollapsed } = storeToRefs(shell)
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 20% 10%, rgb(124 58 237 / 16%), transparent 30%),
-    var(--color-bg-page);
+  background: var(--color-bg-page);
   color: var(--color-text);
   transition: grid-template-columns var(--motion-base);
 }
@@ -70,7 +68,7 @@ const { modules, sidebarCollapsed } = storeToRefs(shell)
   gap: 28px;
   padding: var(--space-shell);
   border-right: 1px solid var(--color-border);
-  background: rgb(17 24 39 / 78%);
+  background: var(--color-shell-sidebar);
   backdrop-filter: blur(20px);
 }
 
@@ -129,8 +127,8 @@ const { modules, sidebarCollapsed } = storeToRefs(shell)
 
 .nav-item.router-link-active,
 .nav-item:hover {
-  border-color: rgb(139 92 246 / 36%);
-  background: rgb(124 58 237 / 16%);
+  border-color: var(--color-border-active);
+  background: var(--color-surface-hover);
   color: var(--color-text);
 }
 
@@ -180,5 +178,39 @@ const { modules, sidebarCollapsed } = storeToRefs(shell)
   min-height: 3rem;
   place-items: center;
   padding-inline: 8px;
+}
+
+@media (max-width: 1180px) {
+  .app-shell,
+  .app-shell.is-collapsed {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    padding-inline: 16px;
+  }
+
+  .brand-text,
+  .nav-item small {
+    display: none;
+  }
+
+  .nav-item {
+    min-height: 3rem;
+    place-items: center;
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell,
+  .app-shell.is-collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
 }
 </style>

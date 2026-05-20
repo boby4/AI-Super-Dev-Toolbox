@@ -17,7 +17,7 @@
 }
 
 .app-card:hover {
-  border-color: rgb(139 92 246 / 38%);
+  border-color: var(--color-border-hover);
   transform: translateY(-1px);
 }
 </style>

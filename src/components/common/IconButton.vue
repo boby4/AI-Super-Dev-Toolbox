@@ -20,7 +20,7 @@ defineProps<{
   justify-content: center;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
-  background: rgb(255 255 255 / 5%);
+  background: var(--color-surface-control);
   color: var(--color-text);
   cursor: pointer;
   transition:
@@ -29,7 +29,7 @@ defineProps<{
 }
 
 .icon-button:hover {
-  background: rgb(124 58 237 / 22%);
+  background: var(--color-surface-control-hover);
   transform: translateY(-1px);
 }
 
